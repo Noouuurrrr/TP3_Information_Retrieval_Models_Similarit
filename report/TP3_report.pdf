@@ -1,0 +1,24 @@
+TP3 — Information Retrieval Models and Similarity
+Rapport d'analyse et d'expérimentation
+
+1. Préparation et prétraitement du corpus
+La collection comprend 8 documents (D1 à D8) portant sur l'apprentissage automatique, la recherche d'information, la recherche documentaire et l'analyse de données. Le prétraitement applique une mise en minuscules suivie d'une extraction de jetons alphanumériques par expression régulière ([a-z0-9]+).
+
+2. Modèle booléen et index inversé
+L'index inversé associe chaque terme unique aux identifiants des documents qui le contiennent. Les opérations logiques AND, OR et NOT permettent d'évaluer des requêtes combinées, tandis que les requêtes sur des termes absents retournent un ensemble vide sans erreur.
+
+3. Mesures de similarité (Jaccard, Dice et cosinus)
+- Jaccard et Dice mesurent le recouvrement entre ensembles de termes uniques (avec gestion explicite des ensembles vides).
+- La similarité cosinus évalue l'angle entre vecteurs numériques et retourne 0.0 lorsqu'au moins un vecteur est nul.
+
+4. Modèle vectoriel TF-IDF
+Les pondérations TF-IDF sont calculées à partir de la fréquence brute du terme dans le document (TF) et du logarithme népérien de l'inverse de la fréquence documentaire (IDF = log(N / df)). Les scores cosinus obtenus sont cohérents avec une validation de référence sous scikit-learn.
+
+5. Modèle probabiliste BM25 et sensibilité aux paramètres
+Le score BM25 intègre la saturation de la fréquence de terme (paramètre k1) et la normalisation selon la longueur relative des documents (paramètre b) par rapport à la longueur moyenne avgdl :
+- Lorsque b = 0, la normalisation par la longueur du document est désactivée.
+- Lorsque b = 1, la normalisation par la longueur du document est appliquée intégralement.
+- Un k1 plus élevé accentue l'effet de répétition des termes dans un même document.
+
+6. Évaluation comparative sur les requêtes
+Sur les requêtes "machine learning", "information retrieval", "search algorithms" et "data analysis", le modèle booléen filtre strictement selon la correspondance logique, tandis que TF-IDF/cosinus et BM25 produisent un classement continu gradué selon la rareté des termes et leur poids dans le document. Les tableaux détaillés sont disponibles dans report/results/.
